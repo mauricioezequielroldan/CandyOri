@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ef88a5">
+<title>Candy · Ambientación de eventos</title>
+<meta name="description" content="Mesitas, paneles, fundas temáticas, arcos de globos y luces para tu evento. Elegí lo que te gusta y pedí presupuesto por WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Candy · Ambientación de eventos">
+<meta property="og:description" content="Elegí mesitas, paneles, fundas y globos para tu evento y pedí presupuesto.">
+<!-- Para que se vea una foto al compartir el link, reemplazá la URL y quitá los signos de comentario:
+<meta property="og:image" content="https://TU-USUARIO.github.io/TU-REPO/images/combos/combo-pastel.jpg">
+-->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>🎈</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Leckerli+One&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#ef88a5; --pink-strong:#c94f76; --pink-soft:#f8eaf0;
+  --mint:#85d9d4; --mint-soft:#e4f5ee; --mint-ink:#28674f;
+  --ink:#533f49; --muted:#806b74; --line:#efdce3; --paper:#fffafd;
+  --round:'Fredoka',ui-rounded,'Arial Rounded MT Bold',system-ui,sans-serif;
+  --body:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.45}
+body.noscroll{overflow:hidden}
+img{max-width:100%;display:block}
+button,input,textarea{font:inherit;color:inherit}
+button{border:0;border-radius:14px;padding:11px 14px;font-family:var(--round);font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.pink{background:var(--pink-strong);color:#fff}
+.soft{background:var(--pink-soft);color:var(--ink)}
+.chosen{background:var(--mint-soft)!important;color:var(--mint-ink)!important}
+
+/* Decoración de fondo */
+.garlands{position:fixed;inset:0 0 auto 0;height:180px;pointer-events:none;z-index:0;overflow:hidden}
+.garlands:before,.garlands:after{content:'●  ●  ●  ●  ●  ●  ●  ●  ●';position:absolute;top:2px;left:-5%;width:110%;font-size:22px;letter-spacing:15px;color:var(--pink);text-shadow:42px 12px #85d9d4,84px 2px #c8dfa9,126px 15px #ffd56a,168px 5px #a9c6ff;animation:sway 5s ease-in-out infinite alternate;opacity:.45}
+.garlands:after{top:34px;animation-duration:6.5s;animation-direction:alternate-reverse;opacity:.28}
+.balloonDecor{position:fixed;z-index:0;pointer-events:none;font-size:36px;opacity:.2;animation:floaty 6s ease-in-out infinite alternate}
+.bd1{left:2%;top:23%}.bd2{right:2%;top:35%;animation-delay:-2s}.bd3{left:4%;top:62%;animation-delay:-4s}.bd4{right:4%;top:72%;animation-delay:-1s}
+@keyframes floaty{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-18px) rotate(5deg)}}
+@keyframes sway{from{transform:translateX(-10px) rotate(-1deg)}to{transform:translateX(12px) rotate(1deg)}}
+
+/* Estructura */
+.app{max-width:760px;margin:auto;min-height:100vh;background:#fff;position:relative;z-index:1}
+header{position:sticky;top:0;z-index:4;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top,0px));background:linear-gradient(135deg,#fff1f6,#ecfaf8);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:6px;background:none;padding:0;color:var(--pink)}
+.candyword{font-family:'Leckerli One',cursive;font-weight:400;font-size:34px;line-height:1}
+.brandballoons{font-size:18px;letter-spacing:-7px;padding-right:6px}
+main{padding:16px;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-family:var(--round);font-weight:600;line-height:1.2}
+h1{font-size:27px;margin:8px 0}
+h2{font-size:21px;margin:22px 0 10px}
+.hint{color:var(--muted);font-size:14px;margin:4px 0 14px}
+.page{display:none}.page.on{display:block}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.count{color:var(--muted);font-size:14px}
+.empty{padding:30px;text-align:center;color:#917985;border:1px dashed #e8c9d4;border-radius:16px}
+
+/* Inicio: categorías con foto */
+.cats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.cat{display:flex;flex-direction:column;padding:0;overflow:hidden;border-radius:20px;background:#fff;border:1px solid var(--line);text-align:left;box-shadow:0 7px 22px #8d486112}
+.cat .cover{width:100%;aspect-ratio:1/1;object-fit:cover;background:linear-gradient(135deg,#ffdce7,#ddf4ef);transition:transform .5s ease}
+.cat:hover .cover{transform:scale(1.03)}
+.cat .label{padding:10px 12px 12px;position:relative;background:#fff}
+.cat b{display:block;font-size:15.5px}
+.cat small{color:var(--muted);font-family:var(--body);font-weight:400}
+.eventsBtn{width:100%;margin-top:18px;display:flex;align-items:center;gap:12px;text-align:left;background:linear-gradient(135deg,#fff0f5,#e8f8f4);border:1px solid var(--line);box-shadow:0 7px 22px #8d486112}
+.eventsBtn>span{font-size:29px}
+.eventsBtn div{flex:1}
+.eventsBtn b,.eventsBtn small{display:block}
+.eventsBtn small{color:var(--muted);margin-top:3px;font-family:var(--body);font-weight:400}
+
+/* Tarjetas de productos */
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.item{border:1px solid var(--line);border-radius:17px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.ph{padding:0;border-radius:0;background:linear-gradient(135deg,#ffdce7,#ddf4ef);display:block;width:100%}
+.ph img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.item .body{padding:10px;display:flex;flex-direction:column;flex:1}
+.item h3{margin:0 0 4px;font-size:15px}
+.item p{font-size:12.5px;color:var(--muted);margin:0 0 10px;flex:1}
+.item .add{width:100%;font-size:13px;padding:10px 8px}
+
+/* Mi evento */
+.selection{border:1px solid var(--line);border-radius:15px;padding:8px;margin:8px 0;display:flex;align-items:center;gap:10px}
+.selection img{width:54px;height:54px;object-fit:cover;border-radius:10px;flex:none}
+.selection div{flex:1;min-width:0}
+.selection .hint{margin:0;font-size:13px}
+.form{display:grid;gap:12px}
+.form label{display:grid;gap:5px;font-family:var(--round);font-weight:500;font-size:14px}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form input,.form textarea{width:100%;padding:12px;border:1px solid #ddcbd2;border-radius:12px;background:#fff;font-family:var(--body);font-weight:400;font-size:16px}
+#send{padding:14px;font-size:16px}
+.msg{font-size:14px;color:var(--mint-ink);min-height:1em}
+.msg.err{color:var(--pink-strong)}
+.preview{white-space:pre-wrap;font-family:var(--body);font-size:13px;background:#fbf5f8;border:1px solid var(--line);border-radius:12px;padding:12px;margin:0}
+
+footer{text-align:center;color:var(--muted);font-size:14px;padding:26px 16px 8px}
+footer a{color:var(--pink-strong);font-weight:600;text-decoration:none}
+
+/* Barra inferior */
+.basket{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:min(92%,700px);background:#fff;border:1px solid var(--line);box-shadow:0 9px 30px #6f41552c;border-radius:18px;padding:9px;display:flex;z-index:5}
+.basket button{flex:1}
+.basket.hide{display:none}
+.bump{animation:bump .35s ease}
+@keyframes bump{50%{transform:scale(1.06)}}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,10px);background:var(--ink);color:#fff;padding:9px 16px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:6;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* Foto grande */
+.lb{position:fixed;inset:0;z-index:10;background:#3a2a33e6;display:flex;align-items:center;justify-content:center;padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.lb[hidden]{display:none}
+.lb .card{background:#fff;border-radius:20px;overflow:hidden;width:min(100%,520px);max-height:100%;display:flex;flex-direction:column}
+.lb img{width:100%;flex:1;min-height:0;object-fit:contain;background:#fbf5f8;max-height:68vh}
+.lb .info{padding:12px 14px 14px}
+.lb h3{margin:0 0 4px;font-size:18px}
+.lb p{margin:0 0 12px;color:var(--muted);font-size:14px}
+.lb .actions{display:flex;gap:8px}
+.lb .actions .add{flex:1}
+
+@media (max-width:430px){
+  main{padding:12px;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+  h1{font-size:24px}
+  .form .row{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="garlands" aria-hidden="true"></div>
+<div class="balloonDecor bd1" aria-hidden="true">🎈</div><div class="balloonDecor bd2" aria-hidden="true">🎈</div><div class="balloonDecor bd3" aria-hidden="true">🎈</div><div class="balloonDecor bd4" aria-hidden="true">🎈</div>
+
+<div class="app">
+<header>
+  <button class="brand" id="brandBtn" aria-label="Ir al inicio"><span class="candyword">Candy</span><span class="brandballoons" aria-hidden="true">🎈🎈🎈</span></button>
+  <button class="soft" id="homeBtn">Inicio</button>
+</header>
+
+<main>
+<section id="home" class="page on">
+  <h1>¿Qué te gustaría para tu evento? ✨</h1>
+  <p class="hint">Entrá a cada categoría, guardá lo que te gusta y armá tu evento de a poquito.</p>
+  <div id="cats" class="cats"></div>
+  <button class="eventsBtn" id="eventsBtn"><span aria-hidden="true">📸</span><div><b>Eventos hechos</b><small>Mirá trabajos reales de Candy</small></div><strong aria-hidden="true">›</strong></button>
+</section>
+
+<section id="category" class="page">
+  <div class="topline"><button class="soft back">‹ Categorías</button><span class="count" id="catCount"></span></div>
+  <h2 id="catTitle"></h2>
+  <div id="items" class="items"></div>
+</section>
+
+<section id="events" class="page">
+  <div class="topline"><button class="soft back">‹ Categorías</button></div>
+  <h1>Eventos hechos 📸</h1>
+  <p class="hint">Celebraciones realizadas por Candy. Si te gusta alguno, sumalo a tu consulta como referencia.</p>
+  <div id="eventGallery" class="items"></div>
+</section>
+
+<section id="event" class="page">
+  <div class="topline"><button class="soft back">‹ Seguir mirando</button></div>
+  <h1>Mi evento ❤️</h1>
+  <div id="selected"></div>
+  <h2>Datos para la consulta</h2>
+  <div class="form">
+    <label>Tu nombre<input id="client" autocomplete="name" placeholder="Ej: Sofía"></label>
+    <div class="row">
+      <label>Fecha del evento<input id="date" type="date"></label>
+      <label>Cantidad de invitados<input id="guests" type="number" inputmode="numeric" min="1" placeholder="Ej: 40"></label>
+    </div>
+    <label>Lugar o barrio<input id="place" placeholder="Ej: salón, casa, quinta…"></label>
+    <label>Temática, colores u otros detalles<textarea id="notes" rows="3" placeholder="Ej: cumple de 5, temática dinosaurios, colores pastel"></textarea></label>
+    <button class="pink" id="send"></button>
+    <div id="msg" class="msg" role="status" aria-live="polite"></div>
+    <pre id="preview" class="preview" hidden></pre>
+  </div>
+</section>
+
+<footer id="footer"></footer>
+</main>
+
+<div class="basket" id="basket"><button class="soft" id="basketBtn">❤️ Mi evento · <span id="basketCount">0</span></button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+  <div class="card">
+    <img id="lbImg" alt="">
+    <div class="info">
+      <h3 id="lbTitle"></h3>
+      <p id="lbDesc"></p>
+      <div class="actions"><button class="add pink" id="lbAdd"></button><button class="soft" id="lbClose">Cerrar</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+/* =====================================================================
+   CONFIGURACIÓN — esto es lo único que hace falta tocar
+   ===================================================================== */
+
+// Número de WhatsApp de Candy: con código de país, sin "+", espacios ni guiones.
+// Ejemplo Argentina: 549 + característica sin 0 + número sin 15 → '5493511234567'
+// Si lo dejás vacío, el botón copia la consulta para pegarla donde quieras.
+const WHATSAPP = '';
+
+// Usuario de Instagram (sin @). Dejalo vacío para ocultar el link.
+const INSTAGRAM = '_candynai';
+
+// Categorías: [nombre, emoji]. El nombre tiene que coincidir con "category" de cada producto.
+const cats = [
+  ['Mesitas y muebles', '🪑'],
+  ['Paneles',           '🪵'],
+  ['Fundas temáticas',  '🎨'],
+  ['Arcos de globos',   '🎈'],
+  ['Luces y carteles',  '💡'],
+  ['Combos',            '🎁'],
+];
+
+// Productos. Cada id tiene que ser único. image = ruta a la foto dentro de images/
+const catalog = [
+  {id: "m1", category: "Mesitas y muebles", name: "Mesas nido blancas", desc: "Set de 3 mesas encastrables estilo provenzal.", image: "images/mesitas/mesas-nido-blancas.jpg"},
+  {id: "m2", category: "Mesitas y muebles", name: "Mesas altas cubo", desc: "Set de 3 mesas altas blancas, en distintas alturas.", image: "images/mesitas/mesas-altas-cubo.jpg"},
+  {id: "m3", category: "Mesitas y muebles", name: "Mesas de madera varillada", desc: "Mesa rectangular y 2 mesas cilíndricas, estilo rústico.", image: "images/mesitas/mesas-madera-varillada.jpg"},
+  {id: "m4", category: "Mesitas y muebles", name: "Escalera exhibidora", desc: "Blanca, de 3 estantes. Ideal para souvenirs y golosinas.", image: "images/mesitas/escalera-exhibidora.jpg"},
+  {id: "m5", category: "Mesitas y muebles", name: "Banco blanco", desc: "Banco de listones para la mesa principal o el rincón de fotos.", image: "images/mesitas/banco-blanco.jpg"},
+  {id: "m6", category: "Mesitas y muebles", name: "Bases y bandejas", desc: "Pedestales y bandejas blancas para torta y dulces.", image: "images/mesitas/bases-y-bandejas.jpg"},
+  {id: "p1", category: "Paneles", name: "Panel de varillas doble", desc: "Dos paneles de madera natural, juntos o separados.", image: "images/paneles/panel-varillas-doble.jpg"},
+  {id: "p2", category: "Paneles", name: "Paneles arco blancos", desc: "Par de paneles con forma de arco.", image: "images/paneles/paneles-arco-blancos.jpg"},
+  {id: "p3", category: "Paneles", name: "Panel arco de color", desc: "En rosa, azul o rojo. Combina con arcos de globos.", image: "images/paneles/panel-arco-color.jpg"},
+  {id: "p4", category: "Paneles", name: "Aro con tela y luces", desc: "Aro metálico con tela blanca y luces cálidas.", image: "images/paneles/aro-tela-luces.jpg"},
+  {id: "f4", category: "Fundas temáticas", name: "Flamencos", desc: "Funda para panel redondo.", image: "images/fundas/flamencos.jpg"},
+  {id: "f1", category: "Fundas temáticas", name: "La Granja de Zenón", desc: "Funda para panel redondo.", image: "images/fundas/granja-de-zenon.jpg"},
+  {id: "f2", category: "Fundas temáticas", name: "Encanto", desc: "Funda para panel redondo.", image: "images/fundas/encanto.jpg"},
+  {id: "f3", category: "Fundas temáticas", name: "Spider-Man", desc: "Funda para panel redondo.", image: "images/fundas/spiderman.jpg"},
+  {id: "f5", category: "Fundas temáticas", name: "Pop-it", desc: "Funda para panel redondo.", image: "images/fundas/pop-it.jpg"},
+  {id: "f6", category: "Fundas temáticas", name: "Dinosaurios", desc: "Funda para panel redondo.", image: "images/fundas/dinosaurios.jpg"},
+  {id: "f7", category: "Fundas temáticas", name: "Caballo con flores", desc: "Funda para panel redondo.", image: "images/fundas/caballo-flores.jpg"},
+  {id: "f8", category: "Fundas temáticas", name: "Astronauta", desc: "Funda para panel redondo.", image: "images/fundas/astronauta.jpg"},
+  {id: "f9", category: "Fundas temáticas", name: "Floral", desc: "Funda para panel redondo.", image: "images/fundas/floral.jpg"},
+  {id: "f10", category: "Fundas temáticas", name: "Cry Babies", desc: "Funda para panel redondo.", image: "images/fundas/cry-babies.jpg"},
+  {id: "f11", category: "Fundas temáticas", name: "Dinos bebés", desc: "Funda para panel redondo.", image: "images/fundas/dinos-bebes.jpg"},
+  {id: "f12", category: "Fundas temáticas", name: "Peppa Pig", desc: "Funda para panel redondo.", image: "images/fundas/peppa-pig.jpg"},
+  {id: "g1", category: "Arcos de globos", name: "Arco rosa y blanco", desc: "Arco orgánico sobre panel. Colores a elección.", image: "images/globos/arco-rosa-blanco.jpg"},
+  {id: "g2", category: "Arcos de globos", name: "Arco azul y plateado", desc: "Colores a elección.", image: "images/globos/arco-azul-plateado.jpg"},
+  {id: "g3", category: "Arcos de globos", name: "Arco rojo y negro", desc: "Colores a elección.", image: "images/globos/arco-rojo-negro.jpg"},
+  {id: "g4", category: "Arcos de globos", name: "Aro dorado con luces", desc: "Globos dorados y perlados sobre aro con luces.", image: "images/globos/aro-dorado-luces.jpg"},
+  {id: "g5", category: "Arcos de globos", name: "Guirnalda pastel", desc: "Guirnalda de globos sobre panel de varillas.", image: "images/globos/guirnalda-pastel.jpg"},
+  {id: "l1", category: "Luces y carteles", name: "Cartel luminoso", desc: "Caja de luz con letras intercambiables: armamos tu frase.", image: "images/luces/cartel-luminoso.jpg"},
+  {id: "l2", category: "Luces y carteles", name: "Cortina de luces", desc: "Fondo de luces LED con tela blanca.", image: "images/luces/cortina-de-luces.jpg"},
+  {id: "l3", category: "Luces y carteles", name: "Faroles blancos", desc: "Set de faroles para decorar el piso o la mesa.", image: "images/luces/faroles-blancos.jpg"},
+  {id: "c4", category: "Combos", name: "Combo pastel", desc: "Panel de varillas con guirnalda, funda, mesas altas y banco.", image: "images/combos/combo-pastel.jpg"},
+  {id: "c1", category: "Combos", name: "Combo rústico", desc: "Aro con tela y luces, mesa varillada, 2 mesas cilíndricas y cartel luminoso.", image: "images/combos/combo-rustico.jpg"},
+  {id: "c2", category: "Combos", name: "Combo nido", desc: "Panel arco, funda temática y mesas nido blancas.", image: "images/combos/combo-nido.jpg"},
+  {id: "c3", category: "Combos", name: "Combo mesas altas", desc: "Panel arco, funda temática y 3 mesas altas cubo.", image: "images/combos/combo-mesas-altas.jpg"},
+  {id: "c5", category: "Combos", name: "Combo completo", desc: "Panel de varillas con guirnalda, funda, mesas nido, banco y faroles.", image: "images/combos/combo-completo.jpg"},
+  {id: "c6", category: "Combos", name: "Combo blanco y madera", desc: "Panel de varillas doble, escalera exhibidora y mesas nido.", image: "images/combos/combo-blanco-madera.jpg"},
+  {id: "c7", category: "Combos", name: "Combo aro y mesas altas", desc: "Aro con tela y luces, mesas altas cubo y cartel luminoso.", image: "images/combos/combo-aro-mesas-altas.jpg"},
+  {id: "c8", category: "Combos", name: "Combo simple", desc: "Funda temática con panel redondo y mesa de madera.", image: "images/combos/combo-simple.jpg"},
+];
+
+// Eventos realizados (galería). Cada id tiene que ser único y distinto a los de productos.
+const events = [
+  {id: "e1", name: "Halloween", desc: "Aro con globos negros, naranjas y blancos, telarañas y luces.", image: "images/eventos/halloween.jpg"},
+  {id: "e2", name: "Cumple dorado", desc: "Aro con globos dorados, mesas de madera varillada y faroles.", image: "images/eventos/cumple-dorado.jpg"},
+  {id: "e3", name: "Cumple de 10", desc: "Aro con globos dorados y perlados y cortina de luces.", image: "images/eventos/cumple-10.jpg"},
+  {id: "e4", name: "Casamiento", desc: "Panel de varillas con telas blancas e iniciales de los novios.", image: "images/eventos/casamiento.jpg"},
+  {id: "e5", name: "Baby shower", desc: "Aro con globos blancos y verdes, mesas de madera y faroles.", image: "images/eventos/baby-shower.jpg"},
+  {id: "e6", name: "Cumple de 4", desc: "Arco de globos azul y plateado con mesas altas blancas.", image: "images/eventos/cumple-4.jpg"},
+  {id: "e7", name: "Rojo y negro", desc: "Panel arco rojo con globos y mesas de madera.", image: "images/eventos/rojo-y-negro.jpg"},
+  {id: "e8", name: "Fiesta plateada", desc: "Guirnalda plateada sobre cortina de luces.", image: "images/eventos/fiesta-plateada.jpg"},
+  {id: "e9", name: "Cumple pastel", desc: "Arco de globos pastel, mesas nido y mesas altas.", image: "images/eventos/cumple-pastel.jpg"},
+  {id: "e10", name: "Rústico con luces", desc: "Aro con tela, mesas de madera varillada y faroles.", image: "images/eventos/rustico-con-luces.jpg"},
+];
+
+/* ===================================================================== */
+
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const KEY = 'candy-mi-evento';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const plural = n => n === 1 ? '1 opción' : n + ' opciones';
+const EV_CAT = 'Eventos hechos';
+const all = [...catalog, ...events.map(e => ({...e, category: EV_CAT, ref: true}))];
+const byId = id => all.find(x => x.id === id);
+const FIELDS = ['client','date','guests','place','notes'];
+
+let chosen = [];
+let current = '';
+
+/* ---------- Guardado en el teléfono ---------- */
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY) || '{}');
+    chosen = (s.chosen || []).filter(byId);
+    FIELDS.forEach(f => { if (s.form && s.form[f]) $('#' + f).value = s.form[f]; });
+  } catch (e) {}
+}
+function save() {
+  try {
+    const form = {}; FIELDS.forEach(f => form[f] = $('#' + f).value);
+    localStorage.setItem(KEY, JSON.stringify({chosen, form}));
+  } catch (e) {}
+}
+
+/* ---------- Elegir / quitar ---------- */
+const isChosen = id => chosen.includes(id);
+function setBtn(b) {
+  const on = isChosen(b.dataset.add);
+  b.classList.toggle('chosen', on);
+  b.classList.toggle('pink', !on);
+  b.setAttribute('aria-pressed', on);
+  b.textContent = on ? '✓ Agregado' : b.dataset.label;
+}
+function toggle(id) {
+  const i = chosen.indexOf(id);
+  if (i >= 0) chosen.splice(i, 1);
+  else { chosen.push(id); toast('Agregado a tu evento ❤️'); bump(); }
+  save(); updateCount();
+  $$('[data-add="' + id + '"]').forEach(setBtn);
+}
+function updateCount() { $('#basketCount').textContent = chosen.length; }
+function bump() { const b = $('#basketBtn'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); }
+let toastT;
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 1600); }
+
+/* ---------- Tarjetas ---------- */
+function card(x, label) {
+  const el = document.createElement('article');
+  el.className = 'item';
+  el.innerHTML =
+    `<button class="ph" aria-label="Ver foto grande: ${esc(x.name)}">` +
+      (x.image ? `<img src="${esc(x.image)}" alt="${esc(x.name)}" loading="lazy" decoding="async">`
+               : `<div style="aspect-ratio:4/5;display:grid;place-items:center;font-size:38px">🎈</div>`) +
+    `</button><div class="body"><h3>${esc(x.name)}</h3><p>${esc(x.desc)}</p>` +
+    `<button class="add" data-add="${esc(x.id)}" data-label="${esc(label)}"></button></div>`;
+  el.querySelector('.ph').onclick = () => openLB(x.id, label);
+  const b = el.querySelector('.add'); setBtn(b); b.onclick = () => toggle(x.id);
+  return el;
+}
+
+/* ---------- Páginas ---------- */
+function show(id) {
+  $$('.page').forEach(p => p.classList.toggle('on', p.id === id));
+  $('#basket').classList.toggle('hide', id === 'event');
+  window.scrollTo(0, 0);
+}
+function showHome() {
+  const box = $('#cats'); box.innerHTML = '';
+  cats.forEach(([name, ico]) => {
+    const list = catalog.filter(x => x.category === name);
+    const cover = list.find(x => x.image);
+    const b = document.createElement('button');
+    b.className = 'cat';
+    b.innerHTML = (cover ? `<img class="cover" src="${esc(cover.image)}" alt="" loading="lazy" decoding="async">`
+                         : `<div class="cover" style="display:grid;place-items:center;font-size:40px">${ico}</div>`) +
+      `<span class="label"><b><span aria-hidden="true">${ico}</span> ${esc(name)}</b><small>${list.length ? plural(list.length) : 'Ver categoría'}</small></span>`;
+    b.onclick = () => go('c-' + slug(name));
+    box.appendChild(b);
+  });
+  show('home');
+}
+function showCat(name) {
+  current = name;
+  const list = catalog.filter(x => x.category === name), box = $('#items');
+  $('#catTitle').textContent = name;
+  $('#catCount').textContent = plural(list.length);
+  box.innerHTML = list.length ? '' : '<div class="empty">Todavía no hay opciones cargadas en esta categoría.</div>';
+  list.forEach(x => box.appendChild(card(x, '♡ Agregar a mi evento')));
+  show('category');
+}
+function showEvents() {
+  const box = $('#eventGallery');
+  box.innerHTML = events.length ? '' : '<div class="empty">Todavía no hay eventos publicados.</div>';
+  events.forEach(x => box.appendChild(card({...x, category: EV_CAT}, '♡ Quiero algo así')));
+  show('events');
+}
+function showEvent() {
+  const box = $('#selected'); box.innerHTML = '';
+  if (!chosen.length) box.innerHTML = '<div class="empty">Todavía no elegiste nada. Volvé a las categorías y tocá ♡ en lo que te guste.</div>';
+  chosen.map(byId).forEach(x => {
+    const d = document.createElement('div');
+    d.className = 'selection';
+    d.innerHTML = (x.image ? `<img src="${esc(x.image)}" alt="">` : '') +
+      `<div><b>${esc(x.name)}</b><p class="hint">${x.ref ? 'Evento de referencia' : esc(x.category)}</p></div><button class="soft">Quitar</button>`;
+    d.querySelector('button').onclick = () => { toggle(x.id); showEvent(); };
+    box.appendChild(d);
+  });
+  $('#preview').hidden = true; $('#msg').textContent = '';
+  show('event');
+}
+
+/* ---------- Navegación (el botón "atrás" del celular funciona) ---------- */
+const stack = [];
+function go(h) { if (location.hash.slice(1) === h) route(); else location.hash = h; }
+function back() {
+  if (stack.length > 1) history.back();
+  else { stack.length = 0; location.replace('#'); }
+}
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (stack.length > 1 && stack[stack.length - 2] === h) stack.pop();
+  else if (stack[stack.length - 1] !== h) stack.push(h);
+  if (h === 'eventos') showEvents();
+  else if (h === 'mi-evento') showEvent();
+  else if (h.startsWith('c-')) {
+    const c = cats.find(([n]) => 'c-' + slug(n) === h);
+    c ? showCat(c[0]) : showHome();
+  } else showHome();
+}
+window.addEventListener('hashchange', route);
+
+/* ---------- Foto grande ---------- */
+let lbOpen = false, lastFocus = null;
+function openLB(id, label) {
+  const x = byId(id); if (!x || !x.image) return;
+  lastFocus = document.activeElement;
+  $('#lbImg').src = x.image; $('#lbImg').alt = x.name;
+  $('#lbTitle').textContent = x.name;
+  $('#lbDesc').textContent = x.desc || '';
+  const b = $('#lbAdd'); b.dataset.add = id; b.dataset.label = label; setBtn(b);
+  $('#lb').hidden = false; document.body.classList.add('noscroll'); lbOpen = true;
+  history.pushState({lb: 1}, '');
+  $('#lbClose').focus();
+}
+function hideLB() {
+  lbOpen = false; $('#lb').hidden = true; document.body.classList.remove('noscroll');
+  if (lastFocus) lastFocus.focus();
+}
+function closeLB() { if (lbOpen) history.back(); }
+window.addEventListener('popstate', () => { if (lbOpen && !(history.state && history.state.lb)) hideLB(); });
+$('#lbAdd').onclick = () => toggle($('#lbAdd').dataset.add);
+$('#lbClose').onclick = closeLB;
+$('#lb').onclick = e => { if (e.target.id === 'lb') closeLB(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLB(); });
+
+/* ---------- Consulta por WhatsApp ---------- */
+function fmtDate(v) { if (!v) return ''; const [y, m, d] = v.split('-'); return `${d}/${m}/${y}`; }
+function buildMessage() {
+  const v = f => $('#' + f).value.trim();
+  const items = chosen.map(byId).filter(x => !x.ref);
+  const refs = chosen.map(byId).filter(x => x.ref);
+  const order = cats.map(c => c[0]);
+  items.sort((a, b) => order.indexOf(a.category) - order.indexOf(b.category));
+  let t = `Hola Candy 🎈\nSoy ${v('client') || 'un/a cliente'}.\n`;
+  t += `Fecha: ${fmtDate(v('date')) || 'a definir'}\n`;
+  t += `Invitados: ${v('guests') || 'a definir'}\n`;
+  if (v('place')) t += `Lugar: ${v('place')}\n`;
+  if (items.length) t += `\nMe interesan:\n${items.map(x => `• ${x.name} (${x.category})`).join('\n')}\n`;
+  if (refs.length) t += `\nMe gustaron estos eventos como referencia:\n${refs.map(x => `• ${x.name}`).join('\n')}\n`;
+  if (v('notes')) t += `\nDetalles: ${v('notes')}\n`;
+  t += `\n¿Me pasás disponibilidad y presupuesto?`;
+  return t;
+}
+function setMsg(t, err) { const m = $('#msg'); m.textContent = t; m.classList.toggle('err', !!err); }
+$('#send').textContent = WHATSAPP ? '💬 Enviar consulta por WhatsApp' : '📋 Copiar consulta';
+$('#send').onclick = async () => {
+  if (!chosen.length && !$('#notes').value.trim()) { setMsg('Elegí al menos una opción o contanos qué buscás en "Detalles".', true); return; }
+  const text = buildMessage();
+  if (WHATSAPP) {
+    const url = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text);
+    const w = window.open(url, '_blank');
+    if (!w) location.href = url;
+    setMsg('Se abrió WhatsApp con tu consulta lista para enviar.');
+    return;
+  }
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {}
+  const pre = $('#preview'); pre.textContent = text; pre.hidden = false;
+  setMsg(ok ? 'Consulta copiada. Pegala en un mensaje a Candy por WhatsApp o Instagram.'
+            : 'Copiá este texto y mandáselo a Candy por WhatsApp o Instagram:', !ok);
+};
+
+/* ---------- Arranque ---------- */
+const now = new Date(); now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+$('#date').min = now.toISOString().slice(0, 10);
+FIELDS.forEach(f => $('#' + f).addEventListener('input', save));
+$$('.back').forEach(b => b.onclick = back);
+$('#homeBtn').onclick = $('#brandBtn').onclick = () => go('');
+$('#eventsBtn').onclick = () => go('eventos');
+$('#basketBtn').onclick = () => go('mi-evento');
+$('#footer').innerHTML = INSTAGRAM
+  ? `Seguinos en Instagram: <a href="https://www.instagram.com/${esc(INSTAGRAM)}/" target="_blank" rel="noopener">@${esc(INSTAGRAM)}</a>` : '';
+load(); updateCount(); route();
+})();
+</script>
+</body>
+</html>
